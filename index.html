@@ -113,6 +113,14 @@ document.getElementById("f").addEventListener("submit",function(e){e.preventDefa
  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&nav.classList.contains("open")){set(false);b.focus();}});
  window.addEventListener("resize",function(){if(window.innerWidth>820)set(false);});
 })();
+
+(function(){
+ var h=document.querySelector(".hero h1");
+ function fit(){h.style.fontSize="100px";var box=h.parentNode.clientWidth-parseFloat(getComputedStyle(h.parentNode).paddingLeft)-parseFloat(getComputedStyle(h.parentNode).paddingRight);
+  var w=h.scrollWidth;h.style.fontSize=Math.min(220,Math.floor(100*box/w*0.995))+"px";}
+ fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+ window.addEventListener("resize",fit);window.addEventListener("load",fit);
+})();
 </script>
 </body>
 </html>
